@@ -31,6 +31,19 @@ link() {
   echo "  link $dst"
 }
 
+clone() {
+  local url="$1" dst="$2"
+
+  if [[ -d "$dst/.git" ]]; then
+    echo "  ok   $dst"
+    return
+  fi
+
+  mkdir -p "$(dirname "$dst")"
+  git clone --depth 1 "$url" "$dst"
+  echo "  clone $dst"
+}
+
 echo "Installing dotfiles from $REPO"
 
 echo "ghostty:"
@@ -50,6 +63,14 @@ if [[ "$TMUX_LEGACY" == "1" ]]; then
   link "$REPO/tmux/tmux.conf" "$HOME/.tmux.conf"
 else
   link "$REPO/tmux/tmux.conf" "$HOME/.config/tmux/tmux.conf"
+fi
+
+echo "tmux plugins:"
+clone "https://github.com/tmux-plugins/tpm"   "$HOME/.tmux/plugins/tpm"
+clone "https://github.com/catppuccin/tmux"    "$HOME/.config/tmux/plugins/catppuccin/tmux"
+if [[ -x "$HOME/.tmux/plugins/tpm/bin/install_plugins" ]]; then
+  "$HOME/.tmux/plugins/tpm/bin/install_plugins" >/dev/null
+  echo "  tpm  installed plugins"
 fi
 
 if [[ -d "$BACKUP_DIR" ]]; then

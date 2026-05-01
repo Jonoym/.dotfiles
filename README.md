@@ -12,6 +12,13 @@ cd ~/dotfiles
 
 Existing configs at the target paths are moved to `~/.dotfiles-backup/<timestamp>/` before being replaced with symlinks into this repo.
 
+The script also clones the runtime dependencies referenced by these configs:
+
+- `tmux-plugins/tpm` → `~/.tmux/plugins/tpm` (then runs `install_plugins` to fetch `tmux-sensible`)
+- `catppuccin/tmux` → `~/.config/tmux/plugins/catppuccin/tmux` (sourced directly by `tmux.conf`)
+
+`nvim` bootstraps `lazy.nvim` itself on first launch — no extra step needed.
+
 ### tmux location
 
 By default `tmux.conf` is installed at `~/.config/tmux/tmux.conf` (XDG, tmux 3.1+). To use the legacy `~/.tmux.conf` path:
