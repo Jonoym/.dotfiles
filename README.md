@@ -1,6 +1,6 @@
 # dotfiles
 
-Configs for ghostty, nvim, and tmux.
+Configs for ghostty, hammerspoon, nvim, and tmux.
 
 ## Install
 
@@ -31,7 +31,8 @@ Removes only symlinks that point into this repo. Real files are left alone. Rest
 ## Layout
 
 ```
-ghostty/         -> ~/.config/ghostty/
-nvim/            -> ~/.config/nvim/
-tmux/tmux.conf   -> ~/.config/tmux/tmux.conf  (or ~/.tmux.conf with TMUX_LEGACY=1)
+ghostty/             -> ~/.config/ghostty/
+hammerspoon/init.lua -> ~/.hammerspoon/init.lua
+nvim/                -> ~/.config/nvim/
+tmux/tmux.conf       -> ~/.config/tmux/tmux.conf  (or ~/.tmux.conf with TMUX_LEGACY=1)
 ```

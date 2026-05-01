@@ -25,5 +25,6 @@ unlink_if_ours "$HOME/.config/nvim/lazy-lock.json"
 unlink_if_ours "$HOME/.config/nvim/lua"
 unlink_if_ours "$HOME/.config/tmux/tmux.conf"
 unlink_if_ours "$HOME/.tmux.conf"
+unlink_if_ours "$HOME/.hammerspoon/init.lua"
 
 echo "Done. Backups (if any) are in ~/.dotfiles-backup/"

@@ -42,6 +42,9 @@ link "$REPO/nvim/init.lua"       "$HOME/.config/nvim/init.lua"
 link "$REPO/nvim/lazy-lock.json" "$HOME/.config/nvim/lazy-lock.json"
 link "$REPO/nvim/lua"            "$HOME/.config/nvim/lua"
 
+echo "hammerspoon:"
+link "$REPO/hammerspoon/init.lua" "$HOME/.hammerspoon/init.lua"
+
 echo "tmux:"
 if [[ "$TMUX_LEGACY" == "1" ]]; then
   link "$REPO/tmux/tmux.conf" "$HOME/.tmux.conf"
